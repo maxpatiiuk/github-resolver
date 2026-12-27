@@ -21,7 +21,7 @@ export function reverseUrl(
   const isFile = type === 'blob' && !url.endsWith('/');
   const directory = isFile ? path.dirname(relativePath) : relativePath;
 
-  const output = `cd ${directory} &&`;
+  const output = `cd ${directory.replaceAll(path.sep, '/')} &&`;
 
   if (isFile) {
     const editor = process.env.EDITOR ?? 'open';

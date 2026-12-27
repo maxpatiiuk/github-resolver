@@ -59,7 +59,7 @@ export function buildUrl({
     '/',
     encodeURIComponent(branch),
     '/',
-    relativePath.split('/').map(encodeURIComponent).join('/'),
+    relativePath.split(path.sep).map(encodeURIComponent).join('/'),
     lineNumber,
   ].join('');
 }
