@@ -44,6 +44,17 @@ describe('buildUrl', () => {
       buildUrl({ remote: 'origin', branch: 'main', file: './Read Me.txt' }),
     ).toBe('https://github.com/specify/specify7/blob/main/Read%20Me.txt'));
 
+  test('Encodes a branch name containing a slash and a hash', () =>
+    expect(
+      buildUrl({
+        remote: 'origin',
+        branch: 'max13180/#46037-include-tables',
+        file: './README.md',
+      }),
+    ).toBe(
+      'https://github.com/specify/specify7/blob/max13180%2F%2346037-include-tables/README.md',
+    ));
+
   test('Encodes each path segment before adding the line number', () =>
     expect(
       buildUrl({
