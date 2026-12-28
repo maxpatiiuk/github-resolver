@@ -11,25 +11,25 @@
     "build": "node --run typeCheck && vite build",
     "lintStaged": "lint-staged && node --run test",
     "test": "node --run build && node --run unitTests",
-    "typeCheck": "node node_modules/typescript-7/bin/tsc",
+    "typeCheck": "tsc",
     "unitTests": "vitest run",
     "unitTests:watch": "vitest",
     "watch": "vite build --mode development --watch"
   },
   "dependencies": {
-    "open": "^10.1.0"
+    "open": "^11.0.4"
   },
   "devDependencies": {
-    "@arcgis/eslint-config": "5.2.0-next.56",
-    "@types/node": "^24.13.3",
-    "eslint": "^10.2.0",
+    "@arcgis/eslint-config": "5.2.13",
+    "@types/node": "^24.19.5",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint": "^10.17.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.2.0",
-    "prettier": "^3.8.1",
-    "typescript": "~6.0.3",
-    "typescript-7": "npm:typescript@^7.0.2",
-    "vite": "^8.2.2",
-    "vitest": "^4.1.11"
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "author": "Max Patiiuk",
   "directories": {
