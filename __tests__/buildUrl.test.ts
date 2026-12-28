@@ -44,6 +44,18 @@ describe('buildUrl', () => {
       buildUrl({ remote: 'origin', branch: 'main', file: './Read Me.txt' }),
     ).toBe('https://github.com/specify/specify7/blob/main/Read%20Me.txt'));
 
+  test('Encodes each path segment before adding the line number', () =>
+    expect(
+      buildUrl({
+        remote: 'origin',
+        branch: 'main',
+        file: './src dir/Read Me #1.ts',
+        line: '12',
+      }),
+    ).toBe(
+      'https://github.com/specify/specify7/blob/main/src%20dir/Read%20Me%20%231.ts#L12',
+    ));
+
   test('SSH remote case', () =>
     expect(
       buildUrl({ remote: 'origin2', branch: '#1234', file: './file.txt' }),

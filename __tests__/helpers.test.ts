@@ -27,7 +27,7 @@ const withTemporaryDirectory = (
 };
 
 test('getGitDirectory', () =>
-  expect(getGitDirectory()).toBe(`${process.cwd()}/.git`));
+  expect(getGitDirectory()).toBe(path.join(process.cwd(), '.git')));
 
 test('getGitDirectory finds nearest parent .git directory', () => {
   withTemporaryDirectory((directory) => {
